@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicadores Gerência 2025 - PP </title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%236366f1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23grad)'/%3E%3Cpath d='M30 50 L45 65 L70 35' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Botão de Ajuda -->
+    <button class="help-btn" id="helpBtn" title="Clique para ver o guia de uso">
+        <i class="fas fa-question-circle"></i>
+        <span>Ajuda</span>
+    </button>
+
+    <!-- Modal de Ajuda -->
+    <div class="help-modal" id="helpModal">
+        <div class="help-modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2><i class="fas fa-bullseye"></i> Guia Rápido de Uso</h2>
+
+            <div class="help-section">
+                <h3><i class="fas fa-chart-line"></i> O que é este Dashboard?</h3>
+                <p>Este painel mostra o desempenho de 12 departamentos da empresa através de 78 indicadores (KPIs =
+                    Indicadores Chave de Performance).</p>
+            </div>
+
+            <div class="help-section">
+                <h3><i class="fas fa-palette"></i> Como entender as cores?</h3>
+                <div class="color-guide">
+                    <div class="color-item">
+                        <span class="color-box red"></span>
+                        <strong>Vermelho (Mau):</strong> 0% a 49% - Precisa de atenção urgente!
+                    </div>
+                    <div class="color-item">
+                        <span class="color-box yellow"></span>
+                        <strong>Amarelo (Razoável):</strong> 50% a 74% - Pode melhorar.
+                    </div>
+                    <div class="color-item">
+                        <span class="color-box green"></span>
+                        <strong>Verde (Bom):</strong> 75% a 100% - Excelente desempenho!
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3><i class="fas fa-calendar-alt"></i> Como usar os filtros de meses?</h3>
+                <p>Clique nos cards coloridos de meses para ver os resultados específicos de cada período. Use "Visão
+                    Geral" para ver todos os meses de uma vez.</p>
+            </div>
+
+            <div class="help-section">
+                <h3><i class="fas fa-icons"></i> O que significa cada símbolo?</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle" style="color: #10b981;"></i> <strong>Verde:</strong> Meta
+                        atingida!</li>
+                    <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> <strong>Vermelho:</strong> Meta não
+                        atingida</li>
+                    <li><i class="fas fa-pause-circle" style="color: #6b7280;"></i> <strong>Cinza:</strong> Sem dados no
+                        período</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h3><i class="fas fa-lightbulb"></i> Dicas para apresentação:</h3>
+                <p>• Comece mostrando a "Visão Geral" para dar contexto<br>
+                    • Depois selecione meses específicos para detalhar<br>
+                    • Use as cores para destacar sucessos (verde) e áreas de atenção (vermelho)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-icon">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <h1> Indicadores - Gerência 2025</h1>
+            <p class="subtitle"><i class="fas fa-user-tie"></i> Sofia - Monitoramento de Performance</p>
+            <p class="explanation">Acompanhe o desempenho de todos os departamentos em um só lugar</p>
+        </header>
+
+        <div class="summary-cards">
+            <div class="summary-card" title="Período de análise dos dados">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Período Analisado</h3>
+                    <p class="card-value">Agosto - Dezembro</p>
+                    <p class="card-description">5 meses de dados</p>
+                </div>
+            </div>
+            <div class="summary-card" title="Total de áreas monitoradas">
+                <div class="card-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Departamentos</h3>
+                    <p class="card-value">12 Áreas</p>
+                    <p class="card-description">Setores da empresa</p>
+                </div>
+            </div>
+            <div class="summary-card" title="Quantidade de indicadores medidos">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Indicadores (KPIs)</h3>
+                    <p class="card-value">78 Métricas</p>
+                    <p class="card-description">Metas avaliadas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Novo filtro mais visual e intuitivo -->
+        <div class="filter-section">
+            <h2 class="filter-title">
+                <i class="fas fa-filter"></i> Selecione o Período para Visualizar
+                <span class="filter-subtitle">Clique em um mês para ver os resultados específicos</span>
+            </h2>
+            <div class="filters-modern">
+                <div class="filter-card active" data-month="all">
+                    <div class="filter-card-icon"><i class="fas fa-th-large"></i></div>
+                    <div class="filter-card-title">Visão Geral</div>
+                    <div class="filter-card-description">Todos os meses</div>
+                </div>
+                <div class="filter-card" data-month="agosto">
+                    <div class="filter-card-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="filter-card-title">Agosto</div>
+                    <div class="filter-card-description">Mês 8</div>
+                </div>
+                <div class="filter-card" data-month="setembro">
+                    <div class="filter-card-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="filter-card-title">Setembro</div>
+                    <div class="filter-card-description">Mês 9</div>
+                </div>
+                <div class="filter-card" data-month="outubro">
+                    <div class="filter-card-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="filter-card-title">Outubro</div>
+                    <div class="filter-card-description">Mês 10</div>
+                </div>
+                <div class="filter-card" data-month="novembro">
+                    <div class="filter-card-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="filter-card-title">Novembro</div>
+                    <div class="filter-card-description">Mês 11</div>
+                </div>
+                <div class="filter-card" data-month="dezembro">
+                    <div class="filter-card-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="filter-card-title">Dezembro</div>
+                    <div class="filter-card-description">Mês 12</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="current-view" id="currentView">
+            <i class="fas fa-eye"></i>
+            <span class="view-label">Visualizando:</span>
+            <span class="view-value">Visão Geral - Todos os Meses</span>
+        </div>
+
+        <div class="departments-grid" id="departmentsContainer"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard Indicadores 2025</span>
+            </div>
+            <div class="footer-center">
+                <p>Desenvolvido com <i class="fas fa-heart" style="color: #ec4899;"></i> para Pajuçara Praia Hotel</p>
+            </div>
+            <div class="footer-right">
+                <p><i class="fas fa-code"></i> Criado por <strong>Sarah Bomfim</strong></p>
+                <p class="footer-year"><i class="far fa-copyright"></i> 2025 - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
